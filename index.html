@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>系學會迎新活動｜活動小幫手</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#192f40;background:#f4f7fa;font:16px/1.6 system-ui,"Microsoft JhengHei",sans-serif}
+header{background:#122e41;color:white}main,.top{max-width:1050px;margin:auto;padding:0 22px}.top,.flex,nav,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.top,.flex{justify-content:space-between}.top{padding-block:17px}.brand{font-weight:bold;font-size:19px;display:flex;align-items:center;gap:10px}.mark{display:grid;place-items:center;background:#77e3c6;color:#103944;width:34px;height:34px;border-radius:10px}small,.small{font-size:14px}.top small{color:#bfe9e3}
+main{padding-bottom:60px}h1{font-size:clamp(25px,4vw,34px);letter-spacing:.02em;margin:26px 0 0}p{margin:4px 0 17px;color:#506676}button,input{font:inherit;border:1px solid #ccd7df;border-radius:8px;padding:8px 14px;color:inherit;background:white}button{cursor:pointer;font-weight:600;font-size:15px}button:hover{border-color:#0c766b;background:#eefaf7}button:disabled{opacity:.5;cursor:default}.primary{background:#086d63;color:white;border-color:#086d63}.primary:hover{background:#06574f}nav{border-bottom:1px solid #d2dde5;margin-bottom:18px;gap:24px}nav button{border:none;border-bottom:3px solid transparent;background:none;border-radius:0;padding:10px 2px;color:#546976;font-size:17px}nav .active{color:#006b60;border-color:#008677}
+.panel,.filters button,dialog{background:white;border:1px solid #dde5ea;border-radius:14px;box-shadow:0 2px 3px #10354a05}.panel{overflow:hidden}.bar{padding:16px 19px}label{display:flex;align-items:center;gap:8px;font-size:14px;color:#415665}input{padding:6px 8px;font-size:15px}input[type=number]{width:75px}input[type=checkbox]{width:19px;height:19px;accent-color:#04796a;cursor:pointer}.filters{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}.filters button{padding:13px 18px;text-align:left;color:#405668}.filters strong{display:block;font-size:27px;line-height:1.35;color:#19354a}.filters button.active{border-color:#007e71;background:#e6f7f2;box-shadow:0 0 0 1px #007e71 inset}.filters button:hover{border-color:#007e71}.filters button:nth-child(2) strong{color:#007266}.filters button:last-child strong{color:#b24925}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:left}th,td{padding:12px 18px;border-bottom:1px solid #e7edf1}th{background:#edf2f6;font-size:14px;color:#435b6b}td{font-size:15px}td:first-child{font-weight:600}td:last-child{color:#465d6d}tr:last-child td{border:none}.badge{display:inline-block;border-radius:6px;font-weight:600;background:#eef1f5;color:#546577;padding:3px 10px;font-size:14px}.tag1{background:#dcf6ee;color:#006c5b}.tag3{background:#fff0df;color:#9a421a}dialog{width:min(580px,94vw);color:inherit;padding:24px;max-height:85vh}dialog::backdrop{background:#0a233b88}h2{font-size:21px;margin:0}pre{white-space:pre-wrap;font:inherit}.paper{margin:18px 0;padding:40px 10px;border:6px double #a68647;color:#203d52;text-align:center;font-family:serif}.paper h2{font-size:30px;letter-spacing:.3em}.paper h3{font-size:24px}.paper p{color:inherit}#pages{display:none}.link{color:#006c5b;padding:4px 9px;font-size:14px}.empty{text-align:center;padding:30px}
+@media(max-width:670px){.top,main{padding-inline:14px}.filters{grid-template-columns:1fr 1fr;gap:8px}.filters button{display:flex;align-items:center;justify-content:space-between;padding:10px 14px}.filters strong{font-size:23px}.bar{padding:13px}.actions{gap:8px}th,td{padding:10px}.top small{font-size:13px}button{padding:8px 10px}.top{gap:7px}}
+@media print{body>*{display:none!important}#pages{display:block!important}.paper{margin:0;break-after:page;padding:19vh 0;line-height:2}.paper:last-child{break-after:auto}.paper h2{font-size:36px}.paper h3{font-size:28px}}
+</style>
+<header><div class="top"><div class="brand"><span class="mark"><svg width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4m8-4v4M3 10h18M8 15l3 3 5-5"/></svg></span>活動小幫手</div><small>互動式網頁設計　／　課堂模擬</small></div></header>
+<main><h1>系學會迎新活動</h1><p>活動日期 2026 年 12 月 21 日　·　使用模擬資料，不會實際寄信。</p>
+<nav><button id="tab0" class="active">工作提醒</button><button id="tab1">參加證書</button></nav>
+<section id="work"><div class="panel bar flex"><div class="actions"><label>模擬今天<input id="today" type="date" value="2026-12-14"></label><label>提前<input id="lead" type="number" min="0" step="1" value="3">天提醒</label></div><div class="actions"><button id="reset">還原範例</button><button class="primary" id="summary">預覽總召摘要</button></div></div>
+<div id="filters" class="filters"></div>
+<div class="panel"><div class="bar flex"><h2>工作清單</h2><span class="small">修改期限或勾選完成，即可重新試算。</span></div>
+<div class="scroll"><table><thead><tr><th>工作項目</th><th>負責人</th><th>期限</th><th>完成</th><th>判斷</th><th>原因</th></tr></thead><tbody id="jobs"></tbody></table></div></div></section>
+<section id="cert" hidden><div class="panel"><div class="bar flex"><h2>出席名單</h2><div class="actions"><button id="one">預覽第一份</button><button class="primary" id="all">批次列印證書</button></div></div><p style="padding:0 19px" id="stats"></p><div class="scroll"><table><thead><tr><th>代號</th><th>姓名</th><th>出席狀態</th><th>證書狀態</th><th>操作</th></tr></thead><tbody id="people"></tbody></table></div></div></section>
+</main>
+<dialog id="pop"><div class="flex"><h2 id="heading"></h2><button id="close">關閉</button></div><div id="content"></div></dialog>
+<div id="pages"></div>
+<script>
+const tasks=[{"工作項目":"訂便當","負責人代號":"S01","負責人Email":"s01@example.com","期限":"2026-12-15","狀態":"未完成","上次提醒日":"","備註":"期限明天"},{"工作項目":"借場地確認","負責人代號":"S02","負責人Email":"s02@example.com","期限":"2026-12-13","狀態":"未完成","上次提醒日":"","備註":"已逾期"},{"工作項目":"印名牌","負責人代號":"S03","負責人Email":"s03@example.com","期限":"2026-12-24","狀態":"未完成","上次提醒日":"","備註":"10 天後"},{"工作項目":"聯絡講者","負責人代號":"S04","負責人Email":"s04@example.com","期限":"2026-12-16","狀態":"已完成","上次提醒日":"","備註":"已完成不提醒"},{"工作項目":"準備音響","負責人代號":"S05","負責人Email":"s05@example.com","期限":"2026-12-15","狀態":"未完成","上次提醒日":"2026-12-14","備註":"今天已提醒"},{"工作項目":"採買獎品","負責人代號":"S06","負責人Email":"s06@example.com","期限":"","狀態":"未完成","上次提醒日":"","備註":"日期空白（異常）"},{"工作項目":"設計海報","負責人代號":"S07","負責人Email":"s07@example.com","期限":"2026-12-17","狀態":"未完成","上次提醒日":"","備註":"剛好提前 3 天"},{"工作項目":"場地布置","負責人代號":"S08","負責人Email":"s08@example.com","期限":"2026-12-20","狀態":"未完成","上次提醒日":"","備註":"6 天後"},{"工作項目":"主持稿","負責人代號":"S09","負責人Email":"s09@example.com","期限":"2026-12-12","狀態":"未完成","上次提醒日":"","備註":"已逾期"},{"工作項目":"報到名單列印","負責人代號":"S10","負責人Email":"s10@example.com","期限":"2026-12-18","狀態":"未完成","上次提醒日":"","備註":"4 天後"},{"工作項目":"攝影器材","負責人代號":"S11","負責人Email":"s11@example.com","期限":"2026-12-14","狀態":"未完成","上次提醒日":"","備註":"今天到期"},{"工作項目":"飲料訂購","負責人代號":"S12","負責人Email":"s12@example.com","期限":"2026-12-15","狀態":"已完成","上次提醒日":"","備註":"已完成不提醒"},{"工作項目":"遊戲道具","負責人代號":"S13","負責人Email":"","期限":"2026-12-16","狀態":"未完成","上次提醒日":"","備註":"Email 空白（異常）"},{"工作項目":"交通接駁","負責人代號":"S14","負責人Email":"s14@example.com","期限":"2026-12-25","狀態":"未完成","上次提醒日":"","備註":"11 天後"},{"工作項目":"預算核銷","負責人代號":"S15","負責人Email":"s15@example.com","期限":"2026-12-11","狀態":"已完成","上次提醒日":"","備註":"已完成不提醒"},{"工作項目":"邀請卡寄送","負責人代號":"S16","負責人Email":"s16@example.com","期限":"2026-12-13","狀態":"未完成","上次提醒日":"2026-12-13","備註":"昨天提醒過、今天再提醒"},{"工作項目":"座位表","負責人代號":"S17","負責人Email":"s17@example.com","期限":"2026-12-17","狀態":"已完成","上次提醒日":"","備註":"已完成不提醒"},{"工作項目":"麥克風電池","負責人代號":"S18","負責人Email":"s18@example.com","期限":"2026-12-15","狀態":"未完成","上次提醒日":"2026-12-10","備註":"上次提醒非今天"},{"工作項目":"雨天備案","負責人代號":"S19","負責人Email":"s19@example.com","期限":"2026-12-19","狀態":"未完成","上次提醒日":"","備註":"5 天後"},{"工作項目":"會後問卷","負責人代號":"S20","負責人Email":"s20@example.com","期限":"2026-12-28","狀態":"未完成","上次提醒日":"","備註":"14 天後"}];
+const students=[["A01","模擬學生01","出席","未產生"],["A02","模擬學生02","出席","未產生"],["A03","模擬學生03","出席","未產生"],["A04","模擬學生04","出席","未產生"],["A05","模擬學生05","出席","未產生"],["A06","模擬學生06","出席","未產生"],["A07","模擬學生07","出席","未產生"],["A08","模擬學生08","出席","未產生"],["A09","模擬學生09","出席","已產生"],["A10","模擬學生10","出席","已產生"],["A11","模擬學生11","缺席","未產生"],["A12","模擬學生12","缺席","未產生"],["A13","模擬學生13","缺席","未產生"],["A14","模擬學生14","出席","未產生"],["A15","模擬學生15","缺席","未產生"]];
+function text_(x) { return x == null ? '' : String(x).trim(); }
+function day_(value, zone) {
+  if (value instanceof Date && !isNaN(value.getTime()))
+    value = Utilities.formatDate(value, zone, 'yyyy-MM-dd');
+  const m = /^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$/.exec(text_(value));
+  if (!m) return null;
+  const y = +m[1], mo = +m[2], d = +m[3];
+  const ms = Date.UTC(y, mo - 1, d);
+  const x = new Date(ms);
+  if (x.getUTCFullYear() !== y || x.getUTCMonth() !== mo - 1 || x.getUTCDate() !== d) return null;
+  return {key: x.toISOString().slice(0,10), n: ms / 86400000};
+}
+
+function email_(s) { return /^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]+$/.test(text_(s)); }
+function recipient_(s, role) {
+  if (!email_(s) || /@example\.(com|org|net)$/i.test(text_(s)))
+    throw new Error(role + '仍為示範信箱或格式錯誤，已停止寄信。');
+  return text_(s);
+}
+
+// 第一部分：先算完整清單，再決定是否寄出。
+function evaluateTasks_(rows, today, lead, zone) {
+  const send = [], skip = [], errors = [];
+  rows.forEach(r => {
+    const title = text_(r.工作項目), code = text_(r.負責人代號);
+    const label = (title || '第 ' + r.row + ' 列') + '（' + code + '）';
+    const status = text_(r.狀態);
+    if (status === '已完成') return skip.push('已完成：' + label);
+    const due = day_(r.期限, zone), last = day_(r.上次提醒日, zone);
+    const err = [];
+    if (!title || !code) err.push('缺工作項目或代號');
+    if (status !== '未完成') err.push('狀態不明');
+    if (!due) err.push(text_(r.期限) ? '期限無效' : '期限空白');
+    if (!email_(r.負責人Email)) err.push(text_(r.負責人Email) ? 'Email 無效' : 'Email 空白');
+    if (text_(r.上次提醒日) && !last) err.push('上次提醒日無效');
+    if (err.length) return errors.push(label + ' ' + err.join('、'));
+    const diff = due.n - today.n;
+    if (diff > lead) return skip.push('尚未到提醒日：' + label);
+    if (last && last.key === today.key) return skip.push('今天已提醒過：' + label);
+    const when = diff < 0 ? '已逾期 ' + (-diff) + ' 天' : diff === 0 ? '今天到期' : '還有 ' + diff + ' 天';
+    send.push({row:r.row, code, to:text_(r.負責人Email), due:due.key, line:label + ' ' + when});
+  });
+  return {send, skip, errors};
+}
+</script>
+<script>
+const by=id=>document.getElementById(id),original=JSON.stringify(tasks);
+let filter=0, result;
+function render(){
+ const date=by('today').value,lead=by('lead').value;
+ if(!date||!Number.isSafeInteger(+lead)||+lead<0||!lead){by('lead').value=3;by('today').value=date||'2026-12-14';return render()}
+ const labels=['全部工作','會提醒','略過','資料異常'],counts=[tasks.length,0,0,0],rows=[];
+ result=evaluateTasks_(tasks,day_(date),+lead);
+ tasks.forEach((r,i)=>{
+ const p=evaluateTasks_([r],day_(date),+lead),tag=p.send.length?1:p.skip.length?2:3;
+ counts[tag]++;
+ if(filter&&filter!==tag)return;
+ const reason=tag===1?p.send[0].line.split('） ')[1]:tag===2?p.skip[0].split('：')[0]:p.errors[0].split('） ')[1];
+ rows.push('<tr><td>'+r.工作項目+'</td><td>'+r.負責人代號+'</td><td><input type="date" aria-label="'+r.工作項目+'期限" data-row="'+i+'" value="'+r.期限+'"></td><td><input type="checkbox" aria-label="'+r.工作項目+'完成" data-row="'+i+'" '+(r.狀態==='已完成'?'checked':'')+'></td><td><span class="badge tag'+tag+'">'+labels[tag]+'</span></td><td>'+reason+'</td></tr>');
+ });
+ by('jobs').innerHTML=rows.join('')||'<tr><td colspan="6" class="empty">沒有符合條件的工作</td></tr>';
+ by('filters').innerHTML=labels.map((l,i)=>'<button data-filter="'+i+'" aria-pressed="'+(filter===i)+'" class="'+(filter===i?'active':'')+'">'+l+'<strong>'+counts[i]+'</strong></button>').join('');
+}
+by('filters').onclick=e=>{const b=e.target.closest('button');if(b){filter=+b.dataset.filter;render()}};
+by('jobs').onchange=e=>{const v=e.target,r=tasks[v.dataset.row];if(v.type==='checkbox')r.狀態=v.checked?'已完成':'未完成';else r.期限=v.value;render()};
+by('today').onchange=by('lead').onchange=render;
+by('reset').onclick=()=>{tasks.splice(0,tasks.length,...JSON.parse(original));by('today').value='2026-12-14';by('lead').value=3;filter=0;render()};
+function show(title,html){by('heading').textContent=title;by('content').innerHTML=html;by('pop').showModal()}
+by('summary').onclick=()=>{let p=result;show('總召每日摘要','<pre></pre>');by('content').firstChild.textContent=[by('today').value+'　提醒 '+p.send.length+' 筆，略過 '+p.skip.length+' 筆，異常 '+p.errors.length+' 筆','','工作提醒',...p.send.map(x=>x.line),'','資料異常',...p.errors].join('\n')};
+by('close').onclick=()=>by('pop').close();
+[0,1].forEach(i=>by('tab'+i).onclick=()=>{by('work').hidden=!!i;by('cert').hidden=!i;[0,1].forEach(j=>by('tab'+j).classList.toggle('active',j===i))});
+const eligible=r=>r[2]==='出席'&&r[3]==='未產生',pending=students.filter(eligible);
+by('stats').textContent='共 '+students.length+' 人，符合資格 '+pending.length+' 人，略過 '+(students.length-pending.length)+' 人。可在列印視窗選擇另存為 PDF。';
+by('people').innerHTML=students.map((r,i)=>'<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td><td>'+(eligible(r)?'<button class="link" data-id="'+i+'">預覽證書</button>':'略過')+'</td></tr>').join('');
+function paper(r){return '<article class="paper"><h2>參加證書</h2><h3>'+r[1]+'</h3><p>參加「系學會迎新活動」，<br>全程出席，特頒此證，以資證明。</p><br>系學會（模擬）<br>2026 年 12 月 21 日</article>'}
+function printDocs(arr){by('pages').innerHTML=arr.map(paper).join('');window.print()}
+function preview(r){show('證書預覽　'+r[0],paper(r)+'<button id="printOne" class="primary">列印或另存 PDF</button>');by('printOne').onclick=()=>{by('pop').close();printDocs([r])}}
+by('people').onclick=e=>{if(e.target.dataset.id)preview(students[e.target.dataset.id])};
+by('one').onclick=()=>preview(pending[0]);by('all').onclick=()=>printDocs(pending);
+render();
+</script></html>
